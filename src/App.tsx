@@ -186,13 +186,14 @@ const Hero = () => {
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://picsum.photos/seed/renewable/1920/1080" 
-          alt="Renewable Energy" 
-          className="w-full h-full object-cover opacity-40"
+          src="https://picsum.photos/seed/megapack/1920/1080" 
+          alt="Large-Scale Energy Storage" 
+          className="w-full h-full object-cover"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/60 to-[#0A0A0A]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,102,255,0.15)_0%,transparent_60%)]" />
+        {/* Lighter overlay at the top to match the screenshot's clear sky, fading to dark at the bottom to blend with the next section */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-[#0A0A0A]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,102,255,0.1)_0%,transparent_60%)]" />
       </div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
@@ -645,9 +646,22 @@ const Footer = () => {
   );
 };
 
+const ProgressBar = () => {
+  const { scrollYProgress } = useScroll();
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.1, 1]);
+
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0066FF] to-[#00E5FF] origin-left z-[60]"
+      style={{ scaleX: scrollYProgress, opacity }}
+    />
+  );
+};
+
 export default function App() {
   return (
     <div className="bg-[#0A0A0A] min-h-screen text-white selection:bg-[#0066FF]/30 selection:text-white font-sans">
+      <ProgressBar />
       <Navbar />
       <Hero />
       <ProductCenter />
